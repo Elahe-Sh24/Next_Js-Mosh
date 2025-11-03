@@ -1,16 +1,16 @@
+import Link from "next/link";
+
 export default async function Users() {
-  const res = await fetch("https://jsonplaceholder.typicode.com/posts");
+  const res = await fetch("https://jsonplaceholder.typicode.com/users");
   const users = await res.json();
 
   return (
-    <div className="text-orange-400 text-4xl">
-      <h1>Users:</h1>
-
-      {users.map(post => (
-        <div key={post.id} className="mb-4">
-          <p>ID: {post.id}</p>
-          <p>Title: {post.title}</p>
-          <p>Body: {post.body}</p>
+    <div>
+      {users.map((person: any) => (
+        <div key={person.id} className="mb-4">
+          <Link href={`/users/${person.id}`} className="text-blue-500">
+            Name: <span className="text-blue-200">{person.name}</span>
+          </Link>
         </div>
       ))}
     </div>
